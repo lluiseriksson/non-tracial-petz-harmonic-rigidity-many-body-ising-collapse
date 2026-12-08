@@ -20,15 +20,21 @@ def test_suite2_simultaneous_healing_nogo():
 def test_suite3_pauli_weight_and_ising():
     r = vzf.suite3_pauli_weight_cancellation_and_ising_finite_om()
     assert r["pauli_weight_cancellation_n2_n3_exact"] is True
-    assert r["uncoupled_n2_Om100_kappa_SLD_in_49_51_over_100"] is True
+    assert r["uncoupled_n2_r2_Om100_kappa_SLD_in_49_51_over_100"] is True
+    assert r["uncoupled_n2_r20_Om500_HARM_lt_minus_2_5"] is True
+    assert r["uncoupled_n2_r20_Om500_SLD_lt_minus_1_5"] is True
     assert r["entangling_ZZ_Om100_kappa_SLD_lt_minus_68"] is True
 
 
 def test_suite4_ising_graphs_and_stars():
     r = vzf.suite4_ising_graphs_and_stars()
+    assert r["internal_edge_commutation_all_4_signs_exact"] is True
     assert r["K2_full_15x15_lam2_1_2_nullity"] >= 1
     assert r["P3_full_63x63_lam2_4_3_nullity"] >= 1
-    assert r["C4_K22_exact_lam2_2_nullity"] == 2
+    assert r["S4_all_14_cuts_lam2_9_4_attained"] >= 1
+    assert r["K4_all_14_cuts_lam2_9_4_attained"] >= 1
+    assert r["C4_all_14_cuts_lam2_2_attained"] >= 1
+    assert r["C4_K22_reduced_3x3_lam2_2_nullity"] == 2
     assert len(r["stars_Tk_k1_to_k8_certified"]) == 7
 
 

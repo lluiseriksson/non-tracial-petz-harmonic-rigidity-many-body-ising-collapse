@@ -1,5 +1,5 @@
 {
-  "master_sha256": "231e7a66e0db0e080d0b4a8be643ee54a240889ce97c67242e1ddbfdb629fd1f",
+  "master_sha256": "cf3778160afddc22a65994fca4743cad7ebaf510f6641863f6233f381b26b222",
   "record_id": "ARR-2026-2NC07PWERW9S0RHX",
   "suite1_nontracial_tilted_qubit": {
     "HARM_exact_identity_alpha_1_and_kappa_1": true,
@@ -18,13 +18,19 @@
   "suite3_pauli_weight_cancellation_and_ising_finite_om": {
     "entangling_ZZ_Om100_kappa_SLD_lt_minus_68": true,
     "pauli_weight_cancellation_n2_n3_exact": true,
-    "uncoupled_n2_Om100_kappa_SLD_in_49_51_over_100": true
+    "uncoupled_n2_r20_Om500_HARM_lt_minus_2_5": true,
+    "uncoupled_n2_r20_Om500_SLD_lt_minus_1_5": true,
+    "uncoupled_n2_r2_Om100_kappa_SLD_in_49_51_over_100": true
   },
   "suite4_ising_graphs_and_stars": {
-    "C4_K22_exact_lam2_2_nullity": 2,
+    "C4_K22_reduced_3x3_lam2_2_nullity": 2,
+    "C4_all_14_cuts_lam2_2_attained": 2,
     "K2_full_15x15_lam2_1_2_nullity": 8,
     "K3_full_63x63_lam2_4_3_nullity": 12,
+    "K4_all_14_cuts_lam2_9_4_attained": 4,
     "P3_full_63x63_lam2_4_3_nullity": 4,
+    "S4_all_14_cuts_lam2_9_4_attained": 1,
+    "internal_edge_commutation_all_4_signs_exact": true,
     "stars_Tk_k1_to_k8_certified": [
       {
         "k": 1,
@@ -78,7 +84,7 @@
     "float_consts": 0,
     "forbidden_calls": 0,
     "forbidden_imports": 0,
-    "source_sha256": "2ebe07bec102140919408d28a2e446dda8b1407f8c071e9b9a8de9488112fc4e",
+    "source_sha256": "a8d8ef673089695354fd04b14c8f8cfa55f215daf0ced0c2e4e22121c3c73ae3",
     "status": "ZERO_FLOAT_AST_CLEAN"
   }
 }

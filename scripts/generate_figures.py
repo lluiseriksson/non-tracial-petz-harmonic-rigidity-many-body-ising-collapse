@@ -89,29 +89,29 @@ def make_fig1():
 def make_fig2():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.9), constrained_layout=True)
 
-    # --- Panel (a): Exact Tensorization vs Entangling Ising Collapse (n = 2 qubits) ---
+    # --- Panel (a): KMS Rigidity vs Non-KMS O(1) Breakdown vs Entangling Ising O(|Omega|) Collapse ---
     I2 = np.eye(2, dtype=complex)
     sz = np.array([[1, 0], [0, -1]], dtype=complex)
-    H_unc = np.kron(sz, I2) + 2.0 * np.kron(I2, sz)
+    H_det = np.kron(sz, I2) + 20.0 * np.kron(I2, sz)
     H_zz = np.kron(sz, sz)
     Oms = np.linspace(1.0, 35.0, 50)
-    k_unc_harm = [eval_2q_finite_omega(H_unc, om, "HARM")[1] for om in Oms]
-    k_unc_bkm = [eval_2q_finite_omega(H_unc, om, "BKM")[1] for om in Oms]
-    k_zz_bkm = [eval_2q_finite_omega(H_zz, om, "BKM")[1] for om in Oms]
+    k_det_kms = [eval_2q_finite_omega(H_det, om, "KMS")[1] for om in Oms]
+    k_det_harm = [eval_2q_finite_omega(H_det, om, "HARM")[1] for om in Oms]
+    k_zz_kms = [eval_2q_finite_omega(H_zz, om, "KMS")[1] for om in Oms]
     k_zz_harm = [eval_2q_finite_omega(H_zz, om, "HARM")[1] for om in Oms]
 
     ax1.axhline(0.0, color="#333333", lw=0.9, alpha=0.6)
     ax1.axhspan(-26.0, 0.0, color="#fdecea", alpha=0.40, zorder=0)
-    ax1.plot(Oms, k_unc_harm, color="#1b5e20", lw=2.3, ls="-", label=r"Uncoupled $Z_1+2Z_2$ (HARM): $\equiv +1.000$")
-    ax1.plot(Oms, k_unc_bkm, color="#00796b", lw=2.2, ls="--", label=r"Uncoupled $Z_1+2Z_2$ (BKM): $\to +\frac{2}{3}$")
-    ax1.plot(Oms, k_zz_bkm, color="#b71c1c", lw=2.4, ls="-", label=r"Entangling Ising $Z_1 Z_2$ (BKM): $-\frac{1}{\sqrt{2}}\Omega$")
+    ax1.plot(Oms, k_det_kms, color="#1b5e20", lw=2.3, ls="-", label=r"Uncoupled $Z_1+20Z_2$ (KMS): $\to +\frac{3}{4}$ (exact)")
+    ax1.plot(Oms, k_det_harm, color="#00796b", lw=2.2, ls="--", label=r"Uncoupled $Z_1+20Z_2$ (HARM): $\to -0.519$ ($O(1)$ break)")
+    ax1.plot(Oms, k_zz_kms, color="#b71c1c", lw=2.4, ls="-", label=r"Entangling Ising $Z_1 Z_2$ (KMS): $-\frac{1}{\sqrt{2}}\Omega$")
     ax1.plot(Oms, k_zz_harm, color="#ff6f00", lw=2.0, ls=":", label=r"Entangling Ising $Z_1 Z_2$ (HARM): $-\frac{1}{\sqrt{2}}\Omega$")
 
     ax1.set_xlim(1.0, 35.0)
     ax1.set_ylim(-26.0, 2.5)
     ax1.set_xlabel(r"Driving strength $\Omega / \gamma$")
     ax1.set_ylabel(r"Entropic Ricci curvature $\kappa_f(\Omega)/\gamma$")
-    ax1.set_title(r"(a) Tensorization vs. Entanglement Collapse ($n=2$ $T_1=T_2$ Qubits)")
+    ax1.set_title(r"(a) KMS Tensorization vs. Non-KMS Break vs. Ising Collapse")
     ax1.legend(loc="lower left", framealpha=0.95, edgecolor="#cccccc")
 
     # --- Panel (b): Exact SU(2) Spin-Coherent Star Law vs GHZ-Biclique Linear Scaling ---

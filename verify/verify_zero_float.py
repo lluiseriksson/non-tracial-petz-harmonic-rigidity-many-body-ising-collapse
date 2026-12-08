@@ -351,11 +351,10 @@ def iv_sqrt(a):
 
 
 # =========================================================================
-# SUITE 1: NON-TRACIAL TILTED QUBIT (q = 9/25, 16/25, 4/5) — EXACT PETZ SPLITTING & HARM SURVIVAL
+# SUITE 1: NON-TRACIAL TILTED QUBIT (q = 16/25) — EXACT PETZ SPLITTING & HARM SURVIVAL
 # =========================================================================
 def suite1_nontracial_tilted_qubit():
     # Choose Pythagorean-rational tilted qubit q = 16/25 (so sqrt(q(1-q)) = 12/25 in Q!! ZERO square roots!)
-    # AND q = 9/10 for rational interval Petz ordering check!
     # At q = 16/25: 1 - q = 9/25, 2q - 1 = 7/25, sqrt(q(1-q)) = 12/25, tau0 = [[16/25, 12/25], [12/25, 9/25]]!
     q = Fraction(16, 25)
     omq = Fraction(9, 25)
@@ -623,12 +622,54 @@ def suite3_pauli_weight_cancellation_and_ising_finite_om():
         )
         return M_bil, H_bil, Q_curv
 
+    def eval_2q_harm_finite(H_mat, Om):
+        d = 15
+        L_op = mat_zero(d, d)
+        rhs = [ZERO for _ in range(d)]
+        dr = L2_apply(mat_scale(Fraction(1, 4), mat_eye(4)))
+        for i in range(d):
+            rhs[i] = Qi(-mat_tr(mat_mul(full_P[i + 1], dr)).re / Fraction(4), 0)
+        for j in range(d):
+            Y = mat_add(mat_scale(-I_UNIT * Qi(Om), mat_comm(H_mat, full_P[j + 1])), L2_apply(full_P[j + 1]))
+            for i in range(d):
+                L_op[i][j] = Qi(mat_tr(mat_mul(full_P[i + 1], Y)).re / Fraction(4), 0)
+        v = mat_solve_vec(L_op, rhs)
+        sig = mat_scale(Fraction(1, 4), mat_eye(4))
+        for k in range(d):
+            sig = mat_add(sig, mat_scale(v[k], full_P[k + 1]))
+        assert hermitian_inertia(sig) == (4, 0, 0)
+        sig_inv = mat_inv_q(sig)
+        M_bil = mat_zero(d, d)
+        for a in range(d):
+            Ja = mat_scale(Fraction(1, 2), mat_anticomm(sig_inv, full_P[a + 1]))
+            for b in range(d):
+                val = mat_tr(mat_mul(full_P[b + 1], Ja))
+                assert val.im == 0
+                M_bil[b][a] = Qi(val.re, 0)
+        B_A = mat_mul(M_bil, mat_scale(Fraction(-1), L_op))
+        H_bil = mat_scale(Fraction(1, 2), mat_add(B_A, mat_dag(B_A)))
+        K_bil = mat_scale(Fraction(1, 2), mat_sub(B_A, mat_dag(B_A)))
+        M_inv = mat_inv_q(M_bil)
+        Q_curv = mat_add(
+            mat_mul(mat_mul(H_bil, M_inv), H_bil),
+            mat_scale(Fraction(1, 2), mat_sub(mat_mul(mat_mul(H_bil, M_inv), K_bil), mat_mul(mat_mul(K_bil, M_inv), H_bil))),
+        )
+        return M_bil, H_bil, Q_curv
+
     Om = Fraction(100)
     H_unc = mat_add(kron(sz, I2), mat_scale(Fraction(2), kron(I2, sz)))
     _, H_u, Q_u = eval_2q_sld_finite(H_unc, Om)
-    # SLD limit for uncoupled T1=T2 qubits is 1/2: certify kappa_SLD(100) in (49/100, 51/100)!
+    # SLD limit for uncoupled T1=T2 qubits at small ratio r=2 is 1/2: certify kappa_SLD(100) in (49/100, 51/100)!
     assert hermitian_inertia(mat_sub(Q_u, mat_scale(Fraction(49, 100), H_u))) == (15, 0, 0)
     assert hermitian_inertia(mat_sub(Q_u, mat_scale(Fraction(51, 100), H_u)))[2] >= 1
+
+    # Exact Q(i) certification of O(1) tensorization breakdown at large detuning H_det = Z1 + 20*Z2 (Om = 500):
+    # Both HARM (limit -0.5187) and SLD (limit -0.2880) turn STRICTLY NEGATIVE even for UNCOUPLED qubits!
+    H_det = mat_add(kron(sz, I2), mat_scale(Fraction(20), kron(I2, sz)))
+    _, H_dh, Q_dh = eval_2q_harm_finite(H_det, Fraction(500))
+    assert hermitian_inertia(mat_sub(Q_dh, mat_scale(Fraction(-2, 5), H_dh)))[2] >= 1
+    _, H_ds, Q_ds = eval_2q_sld_finite(H_det, Fraction(500))
+    assert hermitian_inertia(mat_sub(Q_ds, mat_scale(Fraction(-1, 5), H_ds)))[2] >= 1
 
     H_zz = kron(sz, sz)
     _, H_z, Q_z = eval_2q_sld_finite(H_zz, Om)
@@ -637,7 +678,9 @@ def suite3_pauli_weight_cancellation_and_ising_finite_om():
 
     return {
         "pauli_weight_cancellation_n2_n3_exact": True,
-        "uncoupled_n2_Om100_kappa_SLD_in_49_51_over_100": True,
+        "uncoupled_n2_r2_Om100_kappa_SLD_in_49_51_over_100": True,
+        "uncoupled_n2_r20_Om500_HARM_lt_minus_2_5": True,
+        "uncoupled_n2_r20_Om500_SLD_lt_minus_1_5": True,
         "entangling_ZZ_Om100_kappa_SLD_lt_minus_68": True,
     }
 
@@ -707,28 +750,90 @@ def certify_biclique_pencil_exact_Q(p, m, target_lam2):
     return in_ex
 
 
+def certify_all_cut_blocks_exact_Q(n, edges, target_lam2):
+    """Certify EXACT lambda_max(S_ent(G))^2 == target_lam2 over ALL 2^n - 2 non-empty cut blocks A subsetneq V!
+    Each block S_{A,+} has size 2^{n - |A|} <= 2^{n-1} with exact integer adjacency weights w_A(r) = deg_A(r)
+    and exact diagonal D_p = diag(p + |S|). By Theorem 4(1) (unitary cut-block decomposition + Perron-Frobenius),
+    checking lam2 * D_p - A D_p^{-1} A >= 0 on all 2^n - 2 cuts with nullity >= 1 on at least one cut certifies
+    the FULL (4^n - 1)x(4^n - 1) spectral radius EXACTLY in Q!"""
+    attained_cuts = 0
+    for mask in range(1, (1 << n) - 1):
+        A_set = {v for v in range(n) if (mask >> v) & 1}
+        R_list = [v for v in range(n) if v not in A_set]
+        p = len(A_set)
+        m = len(R_list)
+        w = []
+        for r in R_list:
+            s = Fraction(0)
+            for (u, v, J) in edges:
+                if (u in A_set and v == r) or (v in A_set and u == r):
+                    s += J
+            w.append(s)
+        dim = 1 << m
+        D_diag = [Fraction(p + bin(st).count("1")) for st in range(dim)]
+        A_mat = mat_zero(dim, dim)
+        for st in range(dim):
+            for ri in range(m):
+                if w[ri] != 0:
+                    nbr = st ^ (1 << ri)
+                    A_mat[st][nbr] = A_mat[st][nbr] + Qi(w[ri])
+        ADinv = [[A_mat[i][j] / Qi(D_diag[j]) for j in range(dim)] for i in range(dim)]
+        ADinvA = mat_mul(ADinv, A_mat)
+        D_mat = [[Qi(D_diag[i]) if i == j else ZERO for j in range(dim)] for i in range(dim)]
+        P_ex = mat_sub(mat_scale(target_lam2, D_mat), ADinvA)
+        in_ex = hermitian_inertia(P_ex)
+        assert in_ex[2] == 0, f"Cut A={sorted(A_set)} exceeded target_lam2={target_lam2}: inertia={in_ex}"
+        if in_ex[1] >= 1:
+            attained_cuts += 1
+    assert attained_cuts >= 1, f"Target lam2={target_lam2} never attained across cuts!"
+    return attained_cuts
+
+
 def suite4_ising_graphs_and_stars():
+    # 0. Exact internal-edge commutation check [Z1*Z2, sigma_{e1} kron sigma_{e2}] == 0 for all 4 (e1, e2) in {+,-}^2
+    sz = [[ONE, ZERO], [ZERO, -ONE]]
+    sp = [[ZERO, ONE], [ZERO, ZERO]]
+    sm = [[ZERO, ZERO], [ONE, ZERO]]
+    def kron2(A, B):
+        return [[A[i // 2][j // 2] * B[i % 2][j % 2] for j in range(4)] for i in range(4)]
+    ZZ = kron2(sz, sz)
+    for op1 in (sp, sm):
+        for op2 in (sp, sm):
+            assert mat_eq(mat_comm(ZZ, kron2(op1, op2)), mat_zero(4, 4))
+
     # 1. Exact full Pauli-basis pencils on K2 (15x15), P3 (63x63), K3 (63x63)
     m_k2 = certify_ising_graph_exact_Q(2, [(0, 1, Fraction(1))], Fraction(1, 2))
     m_p3 = certify_ising_graph_exact_Q(3, [(0, 1, Fraction(1)), (1, 2, Fraction(1))], Fraction(4, 3))
     m_k3 = certify_ising_graph_exact_Q(3, [(0, 1, Fraction(1)), (1, 2, Fraction(1)), (0, 2, Fraction(1))], Fraction(4, 3))
 
-    # 2. Exact star tridiagonal pencils T_k^2 for k = 1, 2, 3, 4, 5, 6, 8: lam_max^2 == k^2/(k+1) EXACTLY!
+    # 2. Exact ALL-14-CUT-BLOCK FULL-SPECTRUM certifications for n=4 graphs: S4 (9/4), K4 (9/4), C4 (2)!
+    s4_edges = [(0, 1, Fraction(1)), (0, 2, Fraction(1)), (0, 3, Fraction(1))]
+    k4_edges = [(i, j, Fraction(1)) for i in range(4) for j in range(i + 1, 4)]
+    c4_edges = [(0, 1, Fraction(1)), (1, 2, Fraction(1)), (2, 3, Fraction(1)), (3, 0, Fraction(1))]
+    att_s4 = certify_all_cut_blocks_exact_Q(4, s4_edges, Fraction(9, 4))
+    att_k4 = certify_all_cut_blocks_exact_Q(4, k4_edges, Fraction(9, 4))
+    att_c4 = certify_all_cut_blocks_exact_Q(4, c4_edges, Fraction(2))
+
+    # 3. Exact star tridiagonal pencils T_k^2 for k = 1, 2, 3, 4, 5, 6, 8: lam_max^2 == k^2/(k+1) EXACTLY!
     star_certs = []
     for k in (1, 2, 3, 4, 5, 6, 8):
         lam2 = Fraction(k * k, k + 1)
         in_k = certify_biclique_pencil_exact_Q(1, k, lam2)
         star_certs.append({"k": k, "lam2_exact": str(lam2), "nullity": in_k[1]})
 
-    # 3. Exact C4 = K_{2,2} 8-mode subspace + exact 3x3 rational pencil certifying lambda_max(C4)^2 == 2 > 4/3!
+    # 4. Exact C4 = K_{2,2} 3x3 reduced biclique pencil certifying lambda_max(T_{2,2})^2 == 2 > 4/3!
     in_c4 = certify_biclique_pencil_exact_Q(2, 2, Fraction(2))
     assert in_c4 == (1, 2, 0)  # eigenvalues {+sqrt(2), 0, -sqrt(2)} -> S^2 has {2, 2, 0} -> nullity 2!
 
     return {
+        "internal_edge_commutation_all_4_signs_exact": True,
         "K2_full_15x15_lam2_1_2_nullity": m_k2,
         "P3_full_63x63_lam2_4_3_nullity": m_p3,
         "K3_full_63x63_lam2_4_3_nullity": m_k3,
-        "C4_K22_exact_lam2_2_nullity": in_c4[1],
+        "S4_all_14_cuts_lam2_9_4_attained": att_s4,
+        "K4_all_14_cuts_lam2_9_4_attained": att_k4,
+        "C4_all_14_cuts_lam2_2_attained": att_c4,
+        "C4_K22_reduced_3x3_lam2_2_nullity": in_c4[1],
         "stars_Tk_k1_to_k8_certified": star_certs,
     }
 

@@ -144,7 +144,7 @@ def main():
             d, al, sl = tilted_qubit_exact(q, kind)
             print(f"    {kind:4s}: delta_f={d:.6f}, alpha_loc={al:.6f}, c_f(q)={sl:.6f}")
 
-    print("\n=== TABLE 2: SELECTIVE METRIC-TARGETED HEALING COUPLING b_f*(q) AT q = 16/25 (0.64) ===")
+    print("\n=== TABLE 2 (LEFT): SELECTIVE METRIC-TARGETED HEALING COUPLING b_f*(q) AT q = 16/25 (0.64) ===")
     q = 16.0 / 25.0
     u = 2.0 * q - 1.0
     s = 2.0 * np.sqrt(q * (1.0 - q))
@@ -154,19 +154,22 @@ def main():
         bf = (s / u) * (r2 - 1.0) / (r2 + 1.0)
         print(f"  {kind:4s}: rho_f^2 = {r2:.8f}, b_f*(16/25) = {bf:.8f}")
 
-    print("\n=== TABLE 3: TWO-QUBIT TENSORIZATION vs ENTANGLING ISING Z1*Z2 COLLAPSE ===")
+    print("\n=== TABLE 2 (RIGHT): TWO-QUBIT KMS RIGIDITY vs NON-KMS BREAK vs ISING COLLAPSE ===")
     I2 = np.eye(2, dtype=complex)
     sz = np.array([[1, 0], [0, -1]], dtype=complex)
-    H_unc = np.kron(sz, I2) + 2.0 * np.kron(I2, sz)
+    H_det = np.kron(sz, I2) + 20.0 * np.kron(I2, sz)
     H_zz = np.kron(sz, sz)
-    for name, Hm in [("Uncoupled Z1 + 2*Z2 (BKM)", H_unc), ("Entangling Ising Z1*Z2 (BKM)", H_zz)]:
-        vals = [eval_2q_finite_omega(Hm, om, "BKM")[1] for om in (5.0, 20.0, 100.0, 500.0)]
-        print(f"  {name:30s} | " + " | ".join(f"{v:+10.5f}" for v in vals))
-    for name, Hm in [("Uncoupled Z1 + 2*Z2 (HARM)", H_unc), ("Entangling Ising Z1*Z2 (HARM)", H_zz)]:
-        vals = [eval_2q_finite_omega(Hm, om, "HARM")[1] for om in (5.0, 20.0, 100.0, 500.0)]
+    for name, Hm, kind in [
+        ("Uncoupled Z1 + 20*Z2 (KMS)", H_det, "KMS"),
+        ("Uncoupled Z1 + 20*Z2 (HARM)", H_det, "HARM"),
+        ("Uncoupled Z1 + 20*Z2 (SLD)", H_det, "SLD"),
+        ("Entangling Ising Z1*Z2 (KMS)", H_zz, "KMS"),
+        ("Entangling Ising Z1*Z2 (HARM)", H_zz, "HARM"),
+    ]:
+        vals = [eval_2q_finite_omega(Hm, om, kind)[1] for om in (5.0, 20.0, 100.0, 500.0)]
         print(f"  {name:30s} | " + " | ".join(f"{v:+10.5f}" for v in vals))
 
-    print("\n=== TABLE 4: EXACT ISING GRAPH ENTANGLEMENT COLLAPSE SLOPES & GHZ-BICLIQUE SCALING ===")
+    print("\n=== TABLE 3: EXACT ISING GRAPH ENTANGLEMENT COLLAPSE SLOPES & GHZ-BICLIQUE SCALING ===")
     graphs = [
         ("K2 (n=2, Delta=1)", 2, [(0, 1, 1.0)], 1),
         ("P3 (n=3, Delta=2)", 3, [(0, 1, 1.0), (1, 2, 1.0)], 2),

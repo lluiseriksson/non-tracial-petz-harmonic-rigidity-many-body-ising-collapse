@@ -14,5 +14,5 @@
 ## Verification Layers
 
 - **Layer 1 (Lean 4.36.0, `Init`-only):** `lean -DwarningAsError=true lean/NonTracialPetzIsingCollapse.lean` — 32/32 theorems, 0 `sorry`, 0 warnings, 0 Mathlib, 0 `Classical.choice`.
-- **Layer 2 (Zero-Float Exact $\mathbb{Q}(i)$):** `python verify/verify_zero_float.py` — 6/6 PASS, `ZERO_FLOAT_AST_CLEAN`, `master_sha256 = 231e7a66e0db0e080d0b4a8be643ee54a240889ce97c67242e1ddbfdb629fd1f`.
+- **Layer 2 (Zero-Float Exact $\mathbb{Q}(i)$):** `python verify/verify_zero_float.py` — 6/6 PASS, `ZERO_FLOAT_AST_CLEAN`, `master_sha256 = cf3778160afddc22a65994fca4743cad7ebaf510f6641863f6233f381b26b222`.
 - **Layer 3 (Tests, Benchmarks, Figures & Paper):** `pytest -q tests/test_c31.py`, `scripts/reproduce_numerics.py`, `scripts/generate_figures.py`, `paper/paper.tex`, `paper/paper.pdf`.
