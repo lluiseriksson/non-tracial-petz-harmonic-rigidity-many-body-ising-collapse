@@ -168,9 +168,10 @@ theorem thm14_selective_coupling_monotone_in_rho2 (r1 r2 : Int) :
   have hident : (r2 - 1) * (r1 + 1) - (r1 - 1) * (r2 + 1) = 2 * (r2 - r1) := by grind
   omega
 
-/-- Theorem 15: Exact Coherent Counter-Hamiltonian Identity: when b*u = s and c*u = -s,
+/-- Theorem 15: Exact Coherent-Drift Equivalence Identity: when b*u = s and c*u = -s,
     the antisymmetric Bloch coupling (b - c)/2 equals s/u = sqrt(2)*c_X/(2q - 1),
-    precisely cancelling the off-diagonal drift c_X at Omega = 0. -/
+    meaning the coherent term -i[H_0, .] with H_0 = (c_X/(sqrt(2)*(2q-1)))*Y inside L_0*
+    accounts for the entire off-diagonal drift c_X, leaving zero dissipative drift L_diss*(sigma_0) = 0. -/
 theorem thm15_counter_hamiltonian_cancels_drift (b c u s : Int)
     (hb : b * u = s) (hc : c * u = -s) :
     (b - c) * u = 2 * s := by

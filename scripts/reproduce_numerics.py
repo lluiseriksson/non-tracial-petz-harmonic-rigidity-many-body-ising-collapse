@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 reproduce_numerics.py — Reproducible numerical benchmarks for Cycle 31
-(ARR-2026-2NC07PWERW9S0RHX): Tables 1-4 in paper/paper.tex.
+(ARR-2026-2NC07PWERW9S0RHX): Tables 1-3 in paper/paper.tex.
 Run with: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/reproduce_numerics.py
 """
 

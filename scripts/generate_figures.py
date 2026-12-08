@@ -122,7 +122,7 @@ def make_fig2():
     asymp_lin = (2.0 / (3.0 * np.sqrt(3.0))) * ns
 
     ax2.plot(ns, asymp_lin, color="#888888", lw=1.3, ls=":", label=r"Optimal $1:2$ asymptote $\frac{2}{3\sqrt{3}}\,n \approx 0.3849\,n$")
-    ax2.plot(ns, opt_bic, color="#b71c1c", lw=2.4, ls="-", marker="o", ms=4.2, label=r"Optimal GHZ-biclique $K_{\lfloor n/3\rfloor, \lceil 2n/3\rceil} \subset K_n$")
+    ax2.plot(ns, opt_bic, color="#b71c1c", lw=2.4, ls="-", marker="o", ms=4.2, label=r"Optimal GHZ-biclique $K_{\lfloor (n+1)/3\rfloor,\, n-\lfloor (n+1)/3\rfloor} \subset K_n$")
     ax2.plot(ns, k2_vals, color="#e65100", lw=2.0, ls="-.", label=r"$p=2$ biclique $K_{2, n-2}$ (overtakes star at $n=5$)")
     ax2.plot(ns, star_vals, color="#1565c0", lw=2.2, ls="--", marker="s", ms=4.0, label=r"Single-vertex star $S_{n-1} = K_{1, n-1}$: $\frac{n-1}{\sqrt{n}}$")
 
