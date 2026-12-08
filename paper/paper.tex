@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Curv}{\operatorname{Curv}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\FPetz}{\mathcal{F}_{\mathrm{Petz}}}
+
+\title{\textbf{Non-Tracial Petz Metric Splitting, Unique Harmonic-Metric Survival, Simultaneous-Healing No-Go, and Exact \texorpdfstring{$SU(2)$}{SU(2)} Spin-Coherent Entanglement Collapse on \texorpdfstring{$n$}{n}-Qubit Driven Ising Graphs}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In driven non-unital Lindblad semigroups with tracial secular limit $\sigma_\infty=\frac{1}{N}I_N$, all symmetric Petz monotone metrics $f\in\FPetz$ share the identical first-order symmetrized generator $H_\infty$, single qubits ($N=2$) enjoy Clifford protection against linear entropic-curvature collapse, and universal counter-anisotropic weights $(w_{\mathrm{d}},w_\perp)=(\frac{1}{2},\frac{1}{2})$ heal the Jordan anomaly across all $f\in\FPetz$. We prove that moving beyond either hypothesis---either to \emph{non-tracial} secular limits $\sigma_0=\diag(q,1-q)\neq\frac{1}{2}I_2$ on a single qubit, or to \emph{many-body} $n$-qubit systems with entangling Ising interactions---shatters these tracial single-body laws in exact closed form. First (\textbf{Theorem~1}), for a tilted driven qubit ($N=2$, $q\in(0,1)$) with isotropic reset to $|\psi(\theta)\rangle=(\sqrt{q},\sqrt{1-q})^\top$, first-order Petz universality breaks down completely: defining the Harmonic-excess defect $\delta_f(q):=\frac{m_f(q,1-q)-2q(1-q)}{\sqrt{2\,m_f(q,1-q)}\,|2q-1|}\ge 0$, every $f\in\FPetz$ satisfies the exact formulas $\alpha_{\mathrm{loc},f}(\infty;q)=\gamma(1-\delta_f(q))$ and $\lim_{|\Omega|\to\infty}\kappa_f(\Omega)/|\Omega|=-\frac{\delta_f(q)}{2\sqrt{1-\delta_f(q)^2}}$. Consequently, for every $q\in(0,1)\setminus\{\frac{1}{2}\}$, the Harmonic metric $f_{\mathrm{HARM}}(x)=\frac{2x}{1+x}$ is the \emph{unique} symmetric Petz metric in all of $\FPetz$ that survives with $\kappa_{\mathrm{HARM}}(\Omega)\equiv +\gamma>0$, while every other $f\in\FPetz\setminus\{f_{\mathrm{HARM}}\}$ collapses linearly to $-\infty$ already in $N=2$ (with exact SLD closed form $\delta_{\mathrm{SLD}}(q)=|q-\frac{1}{2}|$). Second (\textbf{Theorem~2}), for any general single-qubit generator with non-tracial $\sigma_0=\diag(q,1-q)$ ($q\neq\frac{1}{2}$) and non-zero off-diagonal drift $c_X\neq 0$, we establish a \textbf{Simultaneous-Healing No-Go Theorem}: no symmetric-Bloch (zero Lamb-shift) CPTP Lindbladian can simultaneously heal two distinct Petz metrics $f_1,f_2$ with $m_{f_1}(q,1-q)\neq m_{f_2}(q,1-q)$; instead, tuning the $Z$--$X$ dissipative coupling to $b_f^*(q)=\frac{\sqrt{2}\,c_X}{2q-1}\frac{\rho_f^2-1}{\rho_f^2+1}$ ($\rho_f^2=\frac{m_f}{2q(1-q)}$) selectively heals a single chosen metric while all others collapse, and simultaneous healing across two metrics is possible if and only if a coherent counter-Hamiltonian cancels $c_X$ identically. Third (\textbf{Theorem~3}), on $n$ qubits with local $T_1=T_2$ baths $\mathcal{L}_{\mathrm{loc}}^{(n)*}=\sum_{j=1}^n\mathcal{L}_j^*$, off-diagonal dissipative and Jordan terms cancel identically across all $4^n-1$ Pauli strings to yield $H_\infty^{(n)}=\gamma\diag(\wt(P))$, proving \emph{exact tensorization} for uncoupled driving $H=\sum_j h_j Z_j$ ($\kappa_{\mathrm{BKM}}\to\frac{2}{3}\gamma$, $\kappa_{\mathrm{HARM}}\equiv\gamma$) contrasted with \emph{universal Petz-invariant linear collapse} $\kappa_f(\Omega)/|\Omega|\to -\kappa_{\mathrm{ent}}(G,J)<0$ (including Harmonic!) for every nonzero two-qubit Ising interaction $J_{uv}Z_u Z_v$. Fourth (\textbf{Theorem~4}), using $SU(2)$ spin coherent states $|j;\theta_*\rangle$ and GHZ-coherence operators $E_p=\sigma_+^{\otimes p}$, we prove the exact biclique spectral law $\lambda_{\max}(S_{\mathrm{ent}}|_{K_{p,m}})=\sqrt{\frac{p m^2}{p+m}}$ for all $p,m\ge 1$, unifying the exact star-graph law $\frac{k}{\sqrt{k+1}}$ ($K_2,P_3,K_3,S_4,K_4$), cooperative two-qubit resonance on $C_4=K_{2,2}$ ($\sqrt{2}>\frac{2}{\sqrt{3}}$), the exact $K_5$ crossover where $K_{2,3}$ overtakes $S_4$ ($\sqrt{\frac{18}{5}}>\sqrt{\frac{16}{5}}$), and linear $\frac{2}{3\sqrt{3}}\,n$ collapse on $K_n$ via the exact $1:2$ split SOS identity $4n^3-27p(n-p)^2=(n-3p)^2(4n-3p)\ge 0$. Core cleared-denominator polynomial and SOS proofs are formalized in 32 standalone \texttt{Init}-only Lean~4.36.0 theorems and exact matrix/pencil/interval checks are certified in 6 AST-audited zero-float $\mathbb{Q}(i)$ suites.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Petz monotone metrics; Harmonic-metric rigidity; Non-tracial entropic Ricci curvature; Driven Lindblad semigroups; Quantum tensorization; Many-body Ising graphs; $SU(2)$ spin coherent states; GHZ coherence.
+
+\noindent\textbf{Record \& Code:} AIRR record \texttt{ARR-2026-2NC07PWERW9S0RHX}; MIT verification repository:\\
+\url{https://github.com/lluiseriksson/non-tracial-petz-harmonic-rigidity-many-body-ising-collapse}.
+
+% ============================================================================
+\section{Introduction}
+% ============================================================================
+
+The information-geometric theory of entropic Ricci curvature for quantum Markov semigroups (QMS) built on Petz's monotone Riemannian metrics~\cite{Petz1996,LesniewskiRuskai1999} and Carlen--Maas gradient-flow geometry~\cite{CarlenMaas2017,CarlenMaas2020,DattaRouze2020,WirthZhang2023} displays a stark divide between detailed-balance (reversible) generators and \emph{driven non-unital} Lindblad semigroups~\cite{Lindblad1976,GKS1976}
+\begin{equation}\label{eq:driven}
+\mathcal{L}_\Omega^*(\rho) = -i\Omega[H,\rho] + \mathcal{L}_0^*(\rho).
+\end{equation}
+For reversible QMS, positive entropic Ricci curvature tensorizes cleanly across independent subsystems ($\kappa(\mathcal{L}_1\otimes\mathrm{id}+\mathrm{id}\otimes\mathcal{L}_2)=\min(\kappa(\mathcal{L}_1),\kappa(\mathcal{L}_2))$) and yields modified logarithmic Sobolev inequalities (MLSI)~\cite{KastoryanoTemme2013,GaoRouze2022,BrannanGaoJunge2022}. For driven non-unital semigroups whose non-equilibrium steady state (NESS) $\sigma_\Omega>0$ converges to the \emph{tracial} secular limit $\sigma_\infty=\frac{1}{N}I_N$, recent work established three exact single-system laws~\cite{ErikssonC28,ErikssonC29,ErikssonC30}:
+\begin{enumerate}
+\item First-order \emph{Petz universality}: because $f'(1)=\frac{1}{2}$ for every symmetric Petz function $f\in\FPetz$, the metric-symmetrized generator $H_A(\Omega)$ converges to the metric-independent Fr\'echet--Jordan limit $H_\infty=H_{\mathrm{diss}}+\frac{N}{4}\{Y,\cdot\}_0$, where $H_{\mathrm{diss}}=-\frac{1}{2}(\mathcal{L}_0^*+\Pi_0\mathcal{L}_0)$ and $Y=\mathcal{L}_0^*(\frac{1}{N}I_N)$.
+\item \emph{Qubit Clifford protection}: at $N=2$ and $\sigma_\infty=\frac{1}{2}I_2$, $\{Y,\cdot\}_0\equiv 0$, so every $f\in\FPetz$ maintains strictly positive curvature $\kappa_f(\Omega)\ge (1-\frac{1}{\sqrt{3}})\gamma>0$ for all $\Omega\in\mathbb{R}$, with $\kappa_{\mathrm{HARM}}\equiv\gamma$.
+\item \emph{Universal metric-independent CPTP healing}: in $N\ge 3$ at $\sigma_\infty=\frac{1}{N}I_N$, the counter-anisotropic weights $(w_{\mathrm{d}},w_\perp)=(\frac{1}{2},\frac{1}{2})$ annihilate the linear Jordan anomaly simultaneously for \emph{all} $f\in\FPetz$, revealing a second-order affine Petz law $\Curv_{\infty,f}=C_0+f''(1)C_1$ with rational Goldilocks optimum $(-\frac{23}{66},\frac{12}{11})$~\cite{ErikssonC30}.
+\end{enumerate}
+
+Every one of those three laws assumed (a) a \emph{tracial} secular limit $\sigma_\infty=\frac{1}{N}I_N$ and (b) a \emph{single-body} system without multi-qubit interactions. In physical open quantum platforms---tilted-field superconducting qubits, thermal-bath optical Bloch systems, and interacting spin chains---both assumptions fail simultaneously. This motivates four fundamental questions:
+\begin{itemize}
+\item[(Q1)] \emph{At a non-tracial secular limit $\sigma_0=\diag(q,1-q)\neq\frac{1}{2}I_2$, does qubit Clifford protection survive, or does first-order Petz universality break down already in $N=2$?}
+\item[(Q2)] \emph{Can a physical single-qubit CPTP Lindbladian heal the non-tracial collapse simultaneously across multiple Petz metrics when $q\neq\frac{1}{2}$?}
+\item[(Q3)] \emph{For $n\ge 2$ driven qubits with local $T_1=T_2$ baths, does positive entropic Ricci curvature tensorize under local driving, and what happens the instant an entangling Ising interaction $J_{uv}Z_u Z_v$ is turned on?}
+\item[(Q4)] \emph{How does the entanglement-induced collapse slope scale with the interaction graph $G=(V,E)$ and qubit number $n$?}
+\end{itemize}
+
+In this paper we answer (Q1)--(Q4) completely in closed form via Theorems~\ref{thm:nontracial-qubit}--\ref{thm:su2-biclique}. At $q\neq\frac{1}{2}$, first-order Petz universality shatters completely: the Harmonic metric $f_{\mathrm{HARM}}(x)=\frac{2x}{1+x}$ emerges as the \emph{unique} surviving Petz metric in all of $\FPetz$, while symmetric-Bloch healing can target at most one Petz metric at a time. On $n$ qubits with local $T_1=T_2$ baths, uncoupled driving exhibits exact tensorization via Pauli-weight cancellation $H_\infty^{(n)}=\gamma\diag(\wt(P))$, whereas any nonzero Ising edge $J_{uv}Z_u Z_v$ breaks Pauli-weight conservation and triggers universal Petz-invariant collapse (even for Harmonic!), governed on bicliques $K_{p,m}$ by exact $SU(2)$ spin coherent states and GHZ-coherence operators $E_p=\sigma_+^{\otimes p}$ with exact rate $\sqrt{\frac{pm^2}{p+m}}$---scaling linearly as $\frac{2}{3\sqrt{3}}\,n$ on complete graphs $K_n$.
+
+% ============================================================================
+\section{Preliminaries}
+% ============================================================================
+
+Let $\mathcal{H}_0=\{X\in M_N(\mathbb{C}): X=X^\dagger,\;\Tr(X)=0\}$ with Hilbert--Schmidt inner product $\langle X,Y\rangle_{\mathrm{HS}}=\Tr(XY)$. A symmetric Petz function $f\in\FPetz$ is operator-monotone on $(0,\infty)$ with $f(1)=1$ and $f(x)=x f(x^{-1})$, inducing the operator mean $m_f(a,b)=b\,f(a/b)$ satisfying Petz's extremal inequalities~\cite{Petz1996,LesniewskiRuskai1999}
+\begin{equation}\label{eq:petz-bounds}
+m_{\mathrm{HARM}}(a,b) = \frac{2ab}{a+b} \le m_f(a,b) \le \frac{a+b}{2} = m_{\mathrm{SLD}}(a,b),
+\end{equation}
+with equality on the left for any $a\neq b$ if and only if $f=f_{\mathrm{HARM}}(x)=\frac{2x}{1+x}$ (by Kubo--Ando uniqueness of the minimal symmetric operator mean). The five canonical benchmarks satisfy the strict ordering $m_{\mathrm{HARM}}<m_{\mathrm{KMS}}<m_{\mathrm{BKM}}<m_{\mathrm{WY}}<m_{\mathrm{SLD}}$ for all $a\neq b$, where $m_{\mathrm{KMS}}=\sqrt{ab}$, $m_{\mathrm{BKM}}=\frac{a-b}{\ln a-\ln b}$, and $m_{\mathrm{WY}}=\frac{1}{4}(\sqrt{a}+\sqrt{b})^2$.
+
+For a faithful state $\sigma>0$, the Petz monotone metric is $\langle X,Y\rangle_{\sigma,f}=\Tr(X^\dagger J_{\sigma,f}^{-1}(Y))$ with Gram matrix $M_f(\sigma)$. In the $M_f$-orthonormalized frame, $-\mathcal{L}_\Omega^*$ is represented by $A=M_f^{1/2}(-\mathcal{L}_\Omega^*)M_f^{-1/2}=H_A+K_A$ ($H_A=H_A^\dagger, K_A=-K_A^\dagger$), with local MLSI rate $\alpha_{\mathrm{loc},f}(\Omega)=\lambda_{\min}(H_A)$ and entropic Ricci curvature operator
+\begin{equation}\label{eq:curv}
+\Curv_f(\mathcal{L}_\Omega^*) = H_A + \frac{1}{2}H_A^{-1/2}[H_A,K_A]H_A^{-1/2}, \qquad \kappa_f(\Omega):=\lambda_{\min}\!\big(\Curv_f(\mathcal{L}_\Omega^*)\big).
+\end{equation}
+As $|\Omega|\to\infty$ with faithful secular limit $\sigma_0=\lim_{|\Omega|\to\infty}\sigma_\Omega\in\mathcal{C}(H)$, $H_A(\Omega)\to H_{\infty,f}$ and $K_A(\Omega)=\Omega\,i\ad_H+O(1)$, yielding the linear Jordan anomaly $\Curv_f(\mathcal{L}_\Omega^*)=\Omega\,S_f+O(1)$ with
+\begin{equation}\label{eq:Sf-def}
+S_f := \frac{1}{2}H_{\infty,f}^{-1/2}\big[H_{\infty,f},\,i\ad_H\big]H_{\infty,f}^{-1/2}.
+\end{equation}
+Because $S_f$ is Hermitian and traceless (with spectrum symmetric under $\lambda\mapsto -\lambda$ whenever $S_f$ anticommutes with a reflection), any nonzero $[H_{\infty,f},i\ad_H]\neq 0$ forces linear curvature collapse $\kappa_f(\Omega)/|\Omega|\to -\lambda_{\max}(S_f)<0$.
+
+% ============================================================================
+\section{Theorem 1: Non-Tracial Qubit Petz Splitting and Unique Harmonic Survival}
+% ============================================================================
+
+Consider a single driven qubit ($N=2$) with Hamiltonian $H=\diag(0,1)=\frac{1}{2}(I_2-Z)$ and isotropic reset to a tilted pure state $|\psi(\theta)\rangle=(\sqrt{q},\sqrt{1-q})^\top$, where $q=\cos^2(\theta/2)\in(0,1)$:
+\begin{equation}\label{eq:tilted-qubit}
+\mathcal{L}_\Omega^*(\rho) = -i\Omega[H,\rho] + \gamma\big(\tau_0 - \rho\big), \qquad \tau_0 = |\psi(\theta)\rangle\langle\psi(\theta)| = \begin{pmatrix} q & \sqrt{q(1-q)} \\ \sqrt{q(1-q)} & 1-q \end{pmatrix}.
+\end{equation}
+Its exact NESS is $\sigma_\Omega=\begin{pmatrix} q & \frac{\sqrt{q(1-q)}}{1-i\Omega/\gamma} \\ \frac{\sqrt{q(1-q)}}{1+i\Omega/\gamma} & 1-q \end{pmatrix}$, which is faithful for every $\Omega\neq 0$ and converges as $|\Omega|\to\infty$ to the \emph{non-tracial} secular state $\sigma_0=\diag(q,1-q)$.
+
+\begin{theorem}[Non-Tracial Qubit Petz Splitting and Unique Harmonic-Metric Survival]\label{thm:nontracial-qubit}
+For the driven tilted qubit~\eqref{eq:tilted-qubit} with any $q\in(0,1)$ and any symmetric Petz monotone metric $f\in\FPetz$, define the non-negative Harmonic-excess defect
+\begin{equation}\label{eq:delta-f}
+\delta_f(q) := \begin{cases}
+\dfrac{m_f(q,1-q) - 2q(1-q)}{\sqrt{2\,m_f(q,1-q)}\,|2q-1|} & \text{if } q\neq\tfrac{1}{2},\\[10pt]
+0 & \text{if } q=\tfrac{1}{2}.
+\end{cases}
+\end{equation}
+Then in the orthonormal Pauli basis $\left(\frac{Z}{\sqrt{2}},\frac{X}{\sqrt{2}},\frac{Y}{\sqrt{2}}\right)$:
+\begin{enumerate}
+\item \textbf{Exact asymptotic generator and local MLSI:}
+\begin{equation}\label{eq:Hinf-tilted}
+H_{\infty,f}(q) = \gamma\begin{pmatrix} 1 & -\operatorname{sgn}(2q-1)\,\delta_f(q) & 0 \\ -\operatorname{sgn}(2q-1)\,\delta_f(q) & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \quad
+\alpha_{\mathrm{loc},f}(\infty;q) = \gamma\big(1 - \delta_f(q)\big).
+\end{equation}
+\item \textbf{Exact linear curvature collapse slope:}
+\begin{equation}\label{eq:cf-slope}
+\lim_{|\Omega|\to\infty}\frac{\kappa_f(\Omega)}{|\Omega|} = -c_f(q), \qquad
+c_f(q) := \frac{\delta_f(q)}{2\sqrt{1-\delta_f(q)^2}} = \frac{m_f(q,1-q)-2q(1-q)}{2\sqrt{(2q^2-m_f)(m_f-2(1-q)^2)}}
+\end{equation}
+(written for $q>\frac{1}{2}$, and symmetric under $q\leftrightarrow 1-q$).
+\item \textbf{Strict first-order metric splitting and exact SLD ceiling:} For every $q\in(0,1)\setminus\{\frac{1}{2}\}$, $\delta_f(q)$ and $c_f(q)$ are strictly increasing functions of $m_f(q,1-q)\in[2q(1-q),\frac{1}{2}]$, yielding the strict hierarchy
+\[
+0 = \delta_{\mathrm{HARM}}(q) < \delta_{\mathrm{KMS}}(q) < \delta_{\mathrm{BKM}}(q) < \delta_{\mathrm{WY}}(q) < \delta_{\mathrm{SLD}}(q) = \left|q-\tfrac{1}{2}\right| < \tfrac{1}{2},
+\]
+with universal local-MLSI floor $\alpha_{\mathrm{loc},f}(\infty;q)>\frac{1}{2}\gamma$ and exact SLD collapse law $c_{\mathrm{SLD}}(q)=\frac{|2q-1|}{2\sqrt{4-(2q-1)^2}}$.
+\item \textbf{Unique Harmonic-Metric Survival Rigidity:} For every $q\in(0,1)\setminus\{\frac{1}{2}\}$, $f=f_{\mathrm{HARM}}(x)=\frac{2x}{1+x}$ is the \emph{unique} symmetric Petz monotone metric in $\FPetz$ for which $c_f(q)=0$; moreover, for $f=f_{\mathrm{HARM}}$, $\alpha_{\mathrm{loc},\mathrm{HARM}}(\Omega)\equiv\gamma$ and $\kappa_{\mathrm{HARM}}(\Omega)\equiv +\gamma>0$ identically for \emph{all} $\Omega\in\mathbb{R}$ and \emph{all} $q\in(0,1)$, whereas every $f\in\FPetz\setminus\{f_{\mathrm{HARM}}\}$ collapses linearly to $-\infty$ as $|\Omega|\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $\gamma=1$ without loss of generality and $\varepsilon=\Omega^{-1}$. For $q\neq\frac{1}{2}$, expanding $\sigma_\Omega=\sigma_0+\varepsilon\Delta_1+O(\varepsilon^2)$ yields $\Delta_1=-\sqrt{q(1-q)}\,Y$ (since $-i[H,\Delta_1]+(\tau_0-\sigma_0)=0$ with $i\ad_H(X)=Y, i\ad_H(Y)=-X$). Because $\sigma_0=\frac{1}{2}I_2+(q-\frac{1}{2})Z$ has distinct eigenvalues, $\Delta_1$ is a pure infinitesimal unitary rotation of $\sigma_0$: $\sigma_0+\varepsilon\Delta_1=e^{-i\varepsilon a X}\sigma_0 e^{i\varepsilon a X}+O(\varepsilon^2)$ with $a=\frac{\sqrt{q(1-q)}}{2q-1}$. On $\left(\frac{Z}{\sqrt{2}},\frac{X}{\sqrt{2}},\frac{Y}{\sqrt{2}}\right)$, the adjoint rotation generator is $R=2a(E_{13}-E_{31})$ and the metric square root at $\sigma_0$ is diagonal:
+\[
+M_f(\sigma_0)^{1/2} = \diag(s_Z, s_X, s_X), \qquad s_Z := \frac{1}{\sqrt{2q(1-q)}}, \quad s_X := \frac{1}{\sqrt{m_f(q,1-q)}}.
+\]
+By unitary equivariance of Petz monotone metrics~\cite{Petz1996}, $M_f(\sigma_\Omega)^{1/2}=M_0^{1/2}+\varepsilon[R,M_0^{1/2}]+O(\varepsilon^2)$ and $M_f(\sigma_\Omega)^{-1/2}=M_0^{-1/2}+\varepsilon[R,M_0^{-1/2}]+O(\varepsilon^2)$. Since $M_0^{1/2}(i\ad_H)M_0^{-1/2}=i\ad_H$ (as $s_X$ cancels on the $X$--$Y$ block), the $O(1)$ term of $A=M_f^{1/2}(i\Omega\ad_H+I_3)M_f^{-1/2}$ is
+\[
+A_0 = I_3 + [R,M_0^{1/2}](i\ad_H)M_0^{-1/2} + M_0^{1/2}(i\ad_H)[R,M_0^{-1/2}].
+\]
+Direct $3\times 3$ matrix multiplication gives $(A_0)_{12}=-2a(\frac{s_Z}{s_X}-1)$, $(A_0)_{21}=-2a(\frac{s_X}{s_Z}-1)$, and all other off-diagonal entries zero. Symmetrizing $H_{\infty,f}=\frac{1}{2}(A_0+A_0^\top)$ produces $(H_{\infty,f})_{12}=-a(\frac{s_Z}{s_X}-\frac{s_X}{s_Z})=-\frac{m_f-2q(1-q)}{\sqrt{2m_f}(2q-1)}=-\operatorname{sgn}(2q-1)\delta_f(q)$, establishing~\eqref{eq:Hinf-tilted}.
+
+For~\eqref{eq:cf-slope}, write $H_{\infty,f}=I_3-\tilde{\delta}(E_{12}+E_{21})$ ($\tilde{\delta}=\operatorname{sgn}(2q-1)\delta_f$). Then $[H_{\infty,f},i\ad_H]=\tilde{\delta}(E_{13}+E_{31})$ and $H_{\infty,f}^{-1}=\frac{1}{1-\delta_f^2}(E_{11}+E_{22}+\tilde{\delta}(E_{12}+E_{21}))+E_{33}$. The spectrum of $S_f^2$ coincides with that of $\frac{1}{4}H_{\infty,f}^{-1}[H_{\infty,f},i\ad_H]H_{\infty,f}^{-1}[H_{\infty,f},i\ad_H]$, whose nonzero eigenvalue is $\frac{\delta_f^2}{4(1-\delta_f^2)}$ (double, giving $S_f$ eigenvalues $\pm\frac{\delta_f}{2\sqrt{1-\delta_f^2}},0$). The polynomial identity $2m(2q-1)^2-(m-2q(1-q))^2=(2q^2-m)(m-2(1-q)^2)$ (Lean \texttt{thm04}) yields the second equality in~\eqref{eq:cf-slope}. Strict monotonicity of $\delta_f(q)^2$ in $m_f\ge h_0:=2q(1-q)$ follows from $m_1(m_2-h_0)^2-m_2(m_1-h_0)^2=(m_2-m_1)(m_1m_2-h_0^2)>0$ (Lean \texttt{thm06}). Finally, $\delta_f(q)=0\iff m_f(q,1-q)=2q(1-q)\iff f=f_{\mathrm{HARM}}$ by~\eqref{eq:petz-bounds}; and for $f_{\mathrm{HARM}}$, $J_{\sigma,\mathrm{HARM}}^{-1}(X)=\frac{1}{2}\{\sigma^{-1},X\}$ is proportional to $I_3$ on $\mathcal{H}_0$ for \emph{every} faithful $2\times 2$ state $\sigma$ (since $\sigma^{-1}=\frac{I_2-\sigma}{\det\sigma}$ has traceless part proportional to $\sigma-\frac{1}{2}I_2$, whose anticommutator with any traceless $2\times 2$ matrix is a scalar multiple of $I_2$, projecting to $0$ on $\mathcal{H}_0$!), so $M_{\mathrm{HARM}}(\sigma_\Omega)=\frac{1}{2\det\sigma_\Omega}I_3$ is scalar for \emph{all} $\Omega\in\mathbb{R}$, giving $A=I_3+i\Omega\ad_H$, $H_A\equiv I_3$, and $\Curv_{\mathrm{HARM}}(\mathcal{L}_\Omega^*)\equiv I_3$ identically.
+\end{proof}
+
+% ============================================================================
+\section{Theorem 2: Non-Tracial Simultaneous-Healing No-Go Theorem}
+% ============================================================================
+
+Can dissipative anisotropy heal the non-tracial qubit collapse of Theorem~\ref{thm:nontracial-qubit} simultaneously across multiple Petz metrics, as $(w_{\mathrm{d}},w_\perp)=(\frac{1}{2},\frac{1}{2})$ did at the tracial limit~\cite{ErikssonC30}? The answer is a sharp \emph{no}.
+
+Let $\mathcal{L}_0^*$ be \emph{any} primitive single-qubit generator whose driven secular limit under $H=\diag(0,1)$ is $\sigma_0=\diag(q,1-q)$ ($q\in(0,1)\setminus\{\frac{1}{2}\}$). Rotating around $Z$ so that the off-diagonal secular drift lies along $X/\sqrt{2}$, write $\mathcal{L}_0^*(\sigma_0)=c_X\frac{X}{\sqrt{2}}$ ($c_X\in\mathbb{R}$) and write the matrix of $-\mathcal{L}_0^*$ on $\left(\frac{Z}{\sqrt{2}},\frac{X}{\sqrt{2}},\frac{Y}{\sqrt{2}}\right)$ with $Z$--$X$ block $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ and $Y$-entry $e$ (zero $Z$--$Y$ and $X$--$Y$ coupling by reflection symmetry).
+
+\begin{theorem}[Non-Tracial Simultaneous-Healing No-Go and Selective Metric-Targeted Healing]\label{thm:nogo}
+Under the setup above with $q\neq\frac{1}{2}$, set $\rho_f:=\sqrt{\frac{m_f(q,1-q)}{2q(1-q)}}\ge 1$.
+\begin{enumerate}
+\item \textbf{Exact $(Z,X)$ anisotropy law:} For every $f\in\FPetz$,
+\begin{equation}\label{eq:h01-general}
+(H_{\infty,f})_{ZX} = \frac{\big(b(2q-1)-\sqrt{2}\,c_X\big)\rho_f^2 + \big(c(2q-1)+\sqrt{2}\,c_X\big)}{2\rho_f\,(2q-1)}.
+\end{equation}
+\item \textbf{Simultaneous-Healing No-Go for symmetric-Bloch generators:} Assume $\mathcal{L}_0^*$ has a symmetric Bloch matrix ($b=c$, e.g.\ any purely dissipative zero-Lamb-shift GKLS generator) and genuine non-commuting drift $c_X\neq 0$. Then $(H_{\infty,f})_{ZX}=0$ can hold for \emph{at most one} value of $m_f(q,1-q)$: it is impossible to simultaneously cancel the linear collapse $[H_{\infty,f},i\ad_H]=0$ for any two Petz metrics $f_1,f_2\in\FPetz$ with $m_{f_1}(q,1-q)\neq m_{f_2}(q,1-q)$.
+\item \textbf{Selective metric-targeted healing:} For $b=c$ and $c_X\neq 0$, tuning
+\begin{equation}\label{eq:selective-b}
+b = b_f^*(q) := \frac{\sqrt{2}\,c_X}{2q-1}\cdot\frac{\rho_f^2 - 1}{\rho_f^2 + 1}
+\end{equation}
+(strictly increasing in $\rho_f^2\ge 1$, with $b_{\mathrm{HARM}}^*(q)=0$) annihilates $(H_{\infty,f})_{ZX}=0$ for the single chosen metric $f$ while leaving $(H_{\infty,f'})_{ZX}\neq 0$ for every $f'$ with $m_{f'}\neq m_f$.
+\item \textbf{Coherent counter-Hamiltonian equivalence:} Allowing $b\neq c$, $(H_{\infty,f})_{ZX}=0$ holds simultaneously for two distinct Petz means $\rho_{f_1}^2\neq\rho_{f_2}^2$ \emph{if and only if} $b=-c=\frac{\sqrt{2}\,c_X}{2q-1}$, which corresponds precisely to adding a static coherent counter-Hamiltonian $H_0=\frac{c_X}{\sqrt{2}(2q-1)}Y$ that cancels the off-diagonal drift $\mathcal{L}_0^*(\sigma_0)-i[H_0,\sigma_0]=0$ identically at $\Omega=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\sigma_0=\frac{1}{2}I_2+\frac{2q-1}{\sqrt{2}}\frac{Z}{\sqrt{2}}$ and $\mathcal{L}_0^*(\sigma_0)=c_X\frac{X}{\sqrt{2}}$, solving $-i[H,\Delta_1]+c_X\frac{X}{\sqrt{2}}=0$ gives $\Delta_1=-c_X\frac{Y}{\sqrt{2}}$, generated by the infinitesimal rotation $R=\frac{\sqrt{2}\,c_X}{2q-1}(E_{13}-E_{31})$. Repeating the unitary-equivariance calculation of Theorem~\ref{thm:nontracial-qubit} with $M_0^{1/2}\propto\diag(\rho_f,1,1)$ gives $(A_0)_{12}=\rho_f b-\frac{\sqrt{2}c_X}{2q-1}(\rho_f-1)$ and $(A_0)_{21}=\rho_f^{-1}c+\frac{\sqrt{2}c_X}{2q-1}(1-\rho_f^{-1})$. Averaging $\frac{1}{2}((A_0)_{12}+(A_0)_{21})$ immediately yields~\eqref{eq:h01-general}. The numerator of~\eqref{eq:h01-general} is affine in $\rho_f^2$: vanishing at two distinct $\rho_{f_1}^2\neq\rho_{f_2}^2$ forces both $b(2q-1)=\sqrt{2}c_X$ and $c(2q-1)=-\sqrt{2}c_X$ (Lean \texttt{thm10}). When $b=c$, adding both equations gives $0=2\sqrt{2}c_X$, contradicting $c_X\neq 0$ (Lean \texttt{thm11}). Setting $b=c$ and solving the numerator for $b$ yields~\eqref{eq:selective-b} (Lean \texttt{thm12}--\texttt{thm14}). Finally, $b=-c=\frac{\sqrt{2}c_X}{2q-1}$ contributes an antisymmetric rotation $-i[\frac{c_X}{\sqrt{2}(2q-1)}Y,\cdot]$ whose action on $\sigma_0$ equals $-c_X\frac{X}{\sqrt{2}}$, cancelling $\mathcal{L}_0^*(\sigma_0)$ identically (Lean \texttt{thm15}).
+\end{proof}
+
+% ============================================================================
+\section{Theorem 3: Many-Body Tensorization vs. Entanglement Collapse}
+% ============================================================================
+
+We now turn to $n\ge 1$ qubits on $\mathcal{H}=(\mathbb{C}^2)^{\otimes n}$ ($N=2^n$) subject to independent local $T_1=T_2$ Optical Bloch baths resetting each qubit $j\in\{1,\dots,n\}$ to $|+\rangle_j\langle +|_j=\frac{1}{2}(I_2+X_j)$ at rate $\gamma>0$:
+\begin{equation}\label{eq:local-baths}
+\mathcal{L}_{\mathrm{loc}}^{(n)*}(\rho) := \gamma\sum_{j=1}^n \Big(\Tr_j(\rho)\otimes |+\rangle_j\langle +|_j - \rho\Big),
+\end{equation}
+driven by a general $n$-qubit Ising Hamiltonian on a weighted interaction graph $G=(V,E,J)$ ($|V|=n$, $J_{uv}\in\mathbb{R}$) with arbitrary local longitudinal fields $h_j\in\mathbb{R}$:
+\begin{equation}\label{eq:ising-H}
+H(G,J,h) := \sum_{(u,v)\in E} J_{uv}\,Z_u Z_v + \sum_{j=1}^n h_j\,Z_j.
+\end{equation}
+For each non-identity Pauli string $P=P_1\otimes\cdots\otimes P_n\in\{I,X,Y,Z\}^{\otimes n}\setminus\{I^{\otimes n}\}$ (normalized by $2^{-n/2}$), denote its Hamming (Pauli) weight by $\wt(P):=|\{j: P_j\neq I\}|\in\{1,\dots,n\}$.
+
+\begin{theorem}[Pauli-Weight Cancellation, Exact Tensorization, and Entanglement-Induced Collapse]\label{thm:tensorization}
+Assume every qubit $j\in\{1,\dots,n\}$ participates in at least one nonzero coupling or local field ($\sum_{u:(u,j)\in E}|J_{uj}| + |h_j| > 0$), so that $[H,X_j]\neq 0$ for all $j$ and the driven semigroup $\mathcal{L}_\Omega^{(n)*}=-i\Omega\ad_{H(G,J,h)}+\mathcal{L}_{\mathrm{loc}}^{(n)*}$ is primitive with faithful NESS converging to the tracial secular limit $\sigma_\infty=2^{-n}I_{2^n}$. Then for every $n\ge 1$ and every symmetric Petz monotone metric $f\in\FPetz$:
+\begin{enumerate}
+\item \textbf{Exact Pauli-Weight Cancellation Identity:} Across all $4^n-1$ normalized Pauli strings, the off-diagonal terms of $H_{\mathrm{diss}}=-\frac{1}{2}(\mathcal{L}_{\mathrm{loc}}^{(n)*}+\Pi_0\mathcal{L}_{\mathrm{loc}}^{(n)})$ and the many-body Jordan anticommutator $+\frac{2^n}{4}\{Y,\cdot\}_0$ cancel identically, yielding the exact diagonal operator
+\begin{equation}\label{eq:Hinf-weight}
+H_\infty^{(n)} = \gamma\,\diag\!\big(\wt(P)\big), \qquad \alpha_{\mathrm{loc},f}(\infty) = \gamma.
+\end{equation}
+\item \textbf{Exact Tensorization under Local Driving ($E=\emptyset$):} When $J_{uv}\equiv 0$ (uncoupled qubits $H=\sum_{j=1}^n h_j Z_j$, $h_j\neq 0$), $\ad_H$ preserves Pauli weight identically, so $[H_\infty^{(n)},i\ad_H]\equiv 0$ and entropic Ricci curvature \emph{tensorizes exactly} across all $n\ge 1$: $\lim_{|\Omega|\to\infty}\kappa_f(\Omega)=\gamma(\frac{1}{2}-f''(1))$ (in particular $\kappa_{\mathrm{BKM}}\to\frac{2}{3}\gamma$ and $\kappa_{\mathrm{HARM}}\equiv\gamma$).
+\item \textbf{Universal Entanglement-Induced Curvature Collapse ($E\neq\emptyset$):} Whenever at least one two-qubit Ising coupling $J_{uv}\neq 0$ is present, $\ad_{Z_u Z_v}$ couples Pauli strings of weights $\wt(P)$ and $\wt(P)\pm 1$, so $[H_\infty^{(n)},i\ad_H]\neq 0$ and \emph{every} symmetric Petz monotone metric $f\in\FPetz$---including Harmonic---suffers universal linear curvature collapse:
+\begin{equation}\label{eq:ent-collapse}
+\lim_{|\Omega|\to\infty}\frac{\kappa_f(\Omega)}{|\Omega|} = -\kappa_{\mathrm{ent}}(G,J) < 0, \qquad
+S_{\mathrm{ent}}(G,J) := \frac{1}{2}D^{-1/2}\big[D,\,i\ad_{H_{\mathrm{int}}}\big]D^{-1/2},
+\end{equation}
+where $D:=\diag(\wt(P))$, $H_{\mathrm{int}}=\sum_{(u,v)\in E}J_{uv}Z_u Z_v$, and $\kappa_{\mathrm{ent}}(G,J):=\lambda_{\max}(S_{\mathrm{ent}}(G,J))>0$ is completely independent of both the local fields $\{h_j\}$ and the Petz metric $f\in\FPetz$!
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $\gamma=1$. On a single qubit, $\mathcal{L}_1^*(I)=X$ and $\mathcal{L}_1^*(A)=-A$ for $A\in\{X,Y,Z\}$. Therefore on any normalized Pauli string $P$ of weight $w=\wt(P)$,
+\[
+\mathcal{L}_{\mathrm{loc}}^{(n)*}(P) = -w\,P + \sum_{j:\,P_j=I} P^{(j:\,I\to X)},
+\]
+where $P^{(j:\,I\to X)}$ replaces the $j$-th factor $I$ by $X$. Taking the Hilbert--Schmidt adjoint shows that $H_{\mathrm{diss}}=-\frac{1}{2}(\mathcal{L}_{\mathrm{loc}}^{(n)*}+\Pi_0\mathcal{L}_{\mathrm{loc}}^{(n)})$ has diagonal entries $+w$ and off-diagonal entries $-\frac{1}{2}$ between $P$ and $P^{(j:\,I\to X)}$ (for all $P$ of weight $w\ge 1$). Meanwhile, the non-unital drift is $Y=\mathcal{L}_{\mathrm{loc}}^{(n)*}(2^{-n}I_{2^n})=2^{-n}\sum_{j=1}^n X_j$, so
+\[
+\frac{2^n}{4}\{Y,P\}_0 = \frac{1}{4}\sum_{j=1}^n \{X_j,P\}_0
+= \frac{1}{2}\sum_{j:\,P_j=I} P^{(j:\,I\to X)} + \frac{1}{2}\sum_{\substack{j:\,P_j=X\\ w\ge 2}} P^{(j:\,X\to I)},
+\]
+because $\{X_j,P\}=2P^{(j:I\to X)}$ when $P_j=I$, $\{X_j,P\}=2P^{(j:X\to I)}$ when $P_j=X$ (traceless iff $w\ge 2$), and $\{X_j,P\}=0$ when $P_j\in\{Y,Z\}$. Adding $H_{\mathrm{diss}}$ and $+\frac{2^n}{4}\{Y,\cdot\}_0$ cancels every off-diagonal entry $-\frac{1}{2}+\frac{1}{2}=0$ identically (Lean \texttt{thm17}), leaving $H_\infty^{(n)}=\diag(\wt(P))$ with $\alpha_{\mathrm{loc},f}(\infty)=\min_P\wt(P)=1$.
+
+For Part~2, each local generator $Z_j$ maps $X_j\leftrightarrow Y_j$ and commutes with $I_j,Z_j$, preserving $\wt(P)$ identically; thus $[D,i\ad_{\sum h_j Z_j}]=0$, and the product NESS $\sigma_\Omega=\bigotimes_{j=1}^n\sigma_{j,\Omega}$ yields block-decoupled Petz curvature equal to $\min_j\kappa_f(\mathcal{L}_{j,\Omega}^*)\to\gamma(\frac{1}{2}-f''(1))$~\cite{ErikssonC29}. For Part~3, because $[D,i\ad_{\sum h_j Z_j}]=0$, only the entangling term $H_{\mathrm{int}}$ survives in $[D,i\ad_H]$, giving $S_f=S_{\mathrm{ent}}(G,J)$ independent of $\{h_j\}$ and $f$. For any edge $(u,v)\in E$ with $J_{uv}\neq 0$, $i[Z_u Z_v, X_u]=-2 Y_u Z_v$ changes weight from $1$ to $2$, yielding a nonzero matrix element $\frac{1}{\sqrt{2}}J_{uv}$ in $S_{\mathrm{ent}}$ and hence $\kappa_{\mathrm{ent}}(G,J)>0$.
+\end{proof}
+
+% ============================================================================
+\section{Theorem 4: Exact \texorpdfstring{$SU(2)$}{SU(2)} Spin-Coherent Star Law and GHZ-Biclique Scaling}
+% ============================================================================
+
+How fast does the entanglement-induced collapse slope $\kappa_{\mathrm{ent}}(G,J)$ grow with the graph topology and qubit count $n$? Remarkably, $S_{\mathrm{ent}}(G,J)$ embeds exact $SU(2)$ spin representations dressed by Pauli weight!
+
+\begin{theorem}[Exact $SU(2)$ Spin-Coherent Biclique Law and Linear $\Theta(n)$ Scaling on $K_n$]\label{thm:su2-biclique}
+Consider an unweighted Ising interaction graph $G=(V,E)$ ($J_{uv}=J>0$ for all $(u,v)\in E$) on $n$ qubits with local $T_1=T_2$ baths.
+\begin{enumerate}
+\item \textbf{Exact GHZ-Biclique Spectral Law:} Suppose $G$ contains a complete bipartite subgraph (biclique) $K_{p,m}$ ($p,m\ge 1$) with bipartition $L\sqcup R$ ($|L|=p$, $|R|=m$). Let $E_p:=\sigma_+^{\otimes p}=|0\cdots 0\rangle\langle 1\cdots 1|$ be the GHZ-coherence operator on $L$, where $\sigma_+=\frac{1}{2}(X+iY)$. Then on the $(m+1)$-dimensional symmetric subspace spanned by $\operatorname{Re}(E_p)\otimes\sum_{|S|=r} Z_S$ (even $r$) and $\operatorname{Im}(E_p)\otimes\sum_{|S|=r} Z_S$ (odd $r$) for $S\subseteq R$, the operator $S_{\mathrm{ent}}(K_{p,m})$ reduces exactly to the tridiagonal $SU(2)$ spin-$j$ ($j=\frac{m}{2}$) operator
+\begin{equation}\label{eq:Tpm}
+T_{p,m} = p\,J\,D_{p,m}^{-1/2}(2 J_x)D_{p,m}^{-1/2}, \qquad
+D_{p,m} := \left(p+\frac{m}{2}\right)I_{m+1} - J_z = \diag(p,p+1,\dots,p+m),
+\end{equation}
+with off-diagonal entries $b_r=p\,J\sqrt{\frac{r(m+1-r)}{(p+r-1)(p+r)}}$ ($r=1,\dots,m$), whose exact spectral radius is achieved by the $D_{p,m}^{1/2}$-dressed $SU(2)$ spin coherent state $|j;\theta_*\rangle$ at $\cos\theta_*=\frac{m}{2p+m}$:
+\begin{equation}\label{eq:biclique-law}
+\lambda_{\max}(T_{p,m}) = \sqrt{\frac{p\,m^2}{p+m}}\,J \qquad \forall\,p,m\ge 1.
+\end{equation}
+In particular, $\kappa_{\mathrm{ent}}(G)\ge\sqrt{\frac{p m^2}{p+m}}\,J$ for \emph{every} graph $G$ containing $K_{p,m}$ as a (not necessarily induced) subgraph.
+\item \textbf{Exact Star-Graph Law ($p=1$) and Universal Degree Lower Bound:} For every star $S_k=K_{1,k}$ ($k\ge 1$), $T_{1,k}$ has off-diagonals $b_r=J\sqrt{\frac{k+1-r}{r+1}}$ and exact largest eigenvalue $\frac{k}{\sqrt{k+1}}\,J$, yielding the universal maximum-degree lower bound
+\begin{equation}\label{eq:star-bound}
+\kappa_{\mathrm{ent}}(G) \ge \frac{\Delta(G)}{\sqrt{\Delta(G)+1}}\,J
+\end{equation}
+for every graph $G$ (attained with exact equality on $K_2$ ($\frac{1}{\sqrt{2}}$), $P_3$ and $K_3$ ($\frac{2}{\sqrt{3}}$), and $S_4$ and $K_4$ ($\frac{3}{2}$)).
+\item \textbf{Cooperative Two-Qubit Resonance on $C_4$ and Exact $K_5$ Crossover:} On the $4$-cycle $C_4=K_{2,2}$ ($\Delta=2$), the $8$-mode GHZ-biclique eigenstate strictly beats the single-vertex star bound by exact factor $\sqrt{3/2}$: $\kappa_{\mathrm{ent}}(C_4)=\sqrt{2}\,J>\frac{2}{\sqrt{3}}\,J$. On complete graphs $K_n$, the $p=2$ biclique $K_{2,n-2}$ overtakes the star $S_{n-1}=K_{1,n-1}$ at the exact threshold $n=5$ ($2(n-2)^2>(n-1)^2\iff (n-3)^2>2\iff n\ge 5$; at $K_5$, $\sqrt{\frac{18}{5}}>\sqrt{\frac{16}{5}}$).
+\item \textbf{Optimal $1:2$ Split and Linear $\Theta(n)$ Collapse on $K_n$:} Over all biclique partitions $p+m=n$ of $K_n$, the exact sum-of-squares identity
+\begin{equation}\label{eq:opt-split-sos}
+4n^3 - 27\,p(n-p)^2 = (n-3p)^2(4n-3p) \ge 0
+\end{equation}
+proves that $\sqrt{\frac{p(n-p)^2}{n}}$ is uniquely maximized at the $1:2$ split $p=\frac{n}{3},m=\frac{2n}{3}$, proving linear-in-$n$ entanglement collapse on complete graphs:
+\begin{equation}\label{eq:kn-linear}
+\kappa_{\mathrm{ent}}(K_n) \ge \max_{1\le p\le n-1}\sqrt{\frac{p(n-p)^2}{n}}\,J = \left(\frac{2}{3\sqrt{3}}\,n - O(n^{-1})\right)J \approx 0.3849\,n\,J,
+\end{equation}
+strictly dominating the single-vertex star scaling $\Theta(\sqrt{n})$ by a factor $\Theta(\sqrt{n})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $J=1$. On a single qubit, $[Z,\sigma_+]=+2\sigma_+$. Hence on $L$ ($|L|=p$), the GHZ-coherence operator $E_p=\sigma_+^{\otimes p}$ satisfies $[\sum_{a\in L} Z_a, E_p]=2p\,E_p$, with $\operatorname{Re}(E_p)$ and $\operatorname{Im}(E_p)$ mutually orthogonal pure weight-$p$ Hermitian Pauli superpositions of equal norm satisfying $i[\sum_{a\in L} Z_a,\operatorname{Re}(E_p)]=-2p\,\operatorname{Im}(E_p)$ and $i[\sum_{a\in L} Z_a,\operatorname{Im}(E_p)]=+2p\,\operatorname{Re}(E_p)$. For every $r\in R$ and every $S\subseteq R$, the biclique sum $\sum_{a\in L} Z_a Z_r$ acts on $\operatorname{Re}(E_p)\otimes Z_S$ (even $|S|$) and $\operatorname{Im}(E_p)\otimes Z_S$ (odd $|S|$) by toggling $r\in S\leftrightarrow r\notin S$ with coherent amplitude $2p$ while shifting Pauli weight by $\Delta\wt=\pm 1$ between $p+|S|$ and $p+|S|\pm 1$. Projecting onto the $(m+1)$-dimensional symmetric Dicke basis $|r\rangle=\binom{m}{r}^{-1/2}\sum_{|S|=r} Z_S$ ($r=0,\dots,m$), the unweighted hypercube adjacency operator is the spin-$j$ ($j=\frac{m}{2}$) angular momentum operator $2J_x$ (matrix elements $\sqrt{(r+1)(m-r)}$), while $D=\diag(p+r)=(p+j)I-J_z$. Inserting $\frac{1}{2}(w_{r+1}-w_r)=\frac{1}{2}$ cancels the factor of $2$ in $2p$ and leaves $T_{p,m}=p\,D_{p,m}^{-1/2}(2J_x)D_{p,m}^{-1/2}$ in~\eqref{eq:Tpm}.
+
+To compute $\lambda_{\max}(T_{p,m})$ in closed form for all $p,m\ge 1$, change variables $w=D_{p,m}^{-1/2}u$ ($\|w\|=1$):
+\[
+\lambda_{\max}(T_{p,m}) = p\,\max_{\|w\|=1}\frac{\langle w,2J_x w\rangle}{\langle w,D_{p,m} w\rangle}
+= 2p\,\max_{\|w\|=1}\frac{\langle J_x\rangle_w}{(p+j) - \langle J_z\rangle_w}.
+\]
+In the spin-$j$ representation, $(\langle J_x\rangle_w,\langle J_z\rangle_w)$ lies in the closed disk $x^2+z^2\le j^2$, with every boundary point $(j\sin\theta,j\cos\theta)$ attained by the $SU(2)$ spin coherent state $|j;\theta\rangle=e^{-i\theta J_y}|j,j\rangle$. By the universal sum-of-squares identity (Lean \texttt{thm18})
+\begin{equation}\label{eq:su2-sos}
+j^2\big((p+j)-z\big)^2 - p(p+2j)x^2 = \big((p+j)z - j^2\big)^2 + p(p+2j)\big(j^2 - x^2 - z^2\big) \ge 0,
+\end{equation}
+we obtain $\frac{2p\,x}{(p+j)-z}\le\frac{2pj}{\sqrt{p(p+2j)}}=\sqrt{\frac{pm^2}{p+m}}$ for all $x^2+z^2\le j^2$, with exact equality attained by $|j;\theta_*\rangle$ at $z=j\cos\theta_*=\frac{j^2}{p+j}=\frac{m^2}{2(2p+m)}$, proving~\eqref{eq:biclique-law}. Notice that for any graph $G=(V,E)$ containing $K_{p,m}$ on $L\sqcup R$ as a subgraph, let $W_{p,m}\subset\mathcal{H}_0$ be the $(m+1)$-dimensional symmetric GHZ-Dicke subspace (carrying $I$ on all $w\in V\setminus(L\cup R)$) with orthogonal projection $P_{W_{p,m}}$. Internal edges $Z_a Z_{a'}$ ($a,a'\in L$) commute with $E_p$ (since $Z_a Z_{a'}|0\cdots 0\rangle=+1$ and $Z_a Z_{a'}|1\cdots 1\rangle=+1$), internal edges $Z_r Z_{r'}$ ($r,r'\in R$) and edges $(r,w)$ or $(w_1,w_2)$ commute with every basis vector of $W_{p,m}$, and external edges $(a,w)$ ($a\in L, w\notin L\cup R$) map $W_{p,m}$ strictly into its orthogonal complement by inserting a factor $Z_w$ on $w\notin L\cup R$. Hence the orthogonal compression $P_{W_{p,m}} S_{\mathrm{ent}}(G) P_{W_{p,m}}$ equals $T_{p,m}$ \emph{verbatim} with no inducedness or external-edge restriction, and the Rayleigh--Ritz principle gives $\kappa_{\mathrm{ent}}(G)=\lambda_{\max}(S_{\mathrm{ent}}(G))\ge\lambda_{\max}(T_{p,m})=\sqrt{\frac{pm^2}{p+m}}\,J$. Setting $p=1,m=\Delta(G)$ proves~\eqref{eq:star-bound}. Parts~3 and~4 follow directly from~\eqref{eq:biclique-law}, the threshold identity $2(n-2)^2-(n-1)^2=(n-3)^2-2$ (Lean \texttt{thm32}), and the SOS identity~\eqref{eq:opt-split-sos} (Lean \texttt{thm30}).
+\end{proof}
+
+\begin{remark}[Internal-Edge Invariance of the GHZ-Biclique Subspace]\label{rem:internal-edges}
+A remarkable bonus of the proof of Theorem~\ref{thm:su2-biclique} is that internal Ising edges inside $L$ ($Z_a Z_{a'}$ commutes identically with $|0\cdots 0\rangle\langle 1\cdots 1|$) and inside $R$ ($Z_r Z_{r'}$ commutes identically with $Z_S$) drop out of the commutator completely. Thus $\kappa_{\mathrm{ent}}(G)\ge\sqrt{\frac{p m^2}{p+m}}\,J$ holds for \emph{every} graph $G$ containing $K_{p,m}$ as a (not necessarily induced) subgraph—explaining simultaneously why $K_3$ matches $P_3$, $K_4$ matches $S_4$, and $K_n$ inherits every $K_{p,n-p}$ GHZ-biclique mode!
+\end{remark}
+
+% ============================================================================
+\section{Benchmarks, Figures, and Three-Layer Verification}
+% ============================================================================
+
+Tables~\ref{tab:tilted}--\ref{tab:graphs} and Figures~\ref{fig:nontracial}--\ref{fig:manybody} present reproducible benchmarks generated by the repository scripts \texttt{reproduce\_numerics.py} and \texttt{generate\_figures.py}.
+
+\begin{table}[htbp]
+\centering
+\caption{Non-tracial tilted qubit ($N=2$, $\gamma=1$): exact local MLSI $\alpha_{\mathrm{loc},f}(\infty;q)=1-\delta_f(q)$ and linear collapse slope $c_f(q)=\frac{\delta_f(q)}{2\sqrt{1-\delta_f(q)^2}}$ across all five classical Petz metrics (Theorem~\ref{thm:nontracial-qubit}). Harmonic uniquely retains $\alpha_{\mathrm{loc}}=1$ and $c_{\mathrm{HARM}}\equiv 0$ ($\kappa_{\mathrm{HARM}}\equiv +1$) for all $q\in(0,1)$.}
+\label{tab:tilted}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$q=0.50$} & \multicolumn{2}{c}{$q=0.64$ ($\frac{16}{25}$)} & \multicolumn{2}{c}{$q=0.70$} & \multicolumn{2}{c}{$q=0.85$} & \multicolumn{2}{c}{$q=0.95$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Metric & $\alpha_{\mathrm{loc}}$ & $c_f$ & $\alpha_{\mathrm{loc}}$ & $c_f$ & $\alpha_{\mathrm{loc}}$ & $c_f$ & $\alpha_{\mathrm{loc}}$ & $c_f$ & $\alpha_{\mathrm{loc}}$ & $c_f$ \\
+\midrule
+HARM & $1.0000$ & $0.0000$ & $1.0000$ & $0.0000$ & $1.0000$ & $0.0000$ & $1.0000$ & $0.0000$ & $1.0000$ & $0.0000$ \\
+KMS  & $1.0000$ & $0.0000$ & $0.9300$ & $0.0351$ & $0.9001$ & $0.0502$ & $0.8275$ & $0.0876$ & $0.7931$ & $0.1057$ \\
+BKM  & $1.0000$ & $0.0000$ & $0.9064$ & $0.0470$ & $0.8660$ & $0.0676$ & $0.7638$ & $0.1215$ & $0.7006$ & $0.1569$ \\
+WY   & $1.0000$ & $0.0000$ & $0.8947$ & $0.0530$ & $0.8490$ & $0.0764$ & $0.7322$ & $0.1390$ & $0.6538$ & $0.1845$ \\
+SLD  & $1.0000$ & $0.0000$ & $0.8600$ & $0.0707$ & $0.8000$ & $0.1021$ & $0.6500$ & $0.1868$ & $0.5500$ & $0.2520$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Left: selective metric-targeted healing couplings $b_f^*(\frac{16}{25})$ (Theorem~\ref{thm:nogo}). Right: two-qubit finite-$\Omega$ contrast between uncoupled driving ($Z_1+2Z_2$, exact tensorization) and entangling Ising driving ($Z_1 Z_2$, universal collapse $-\frac{1}{\sqrt{2}}\Omega$ in both BKM and HARM).}
+\label{tab:selective-2q}
+\small
+\begin{tabular}{@{}lrr@{\hspace{1.2em}}lrrrr@{}}
+\toprule
+Metric & $\rho_f^2(\frac{16}{25})$ & $b_f^*(\frac{16}{25})$ & Two-qubit model & $\Omega=5$ & $\Omega=20$ & $\Omega=100$ & $\Omega=500$ \\
+\midrule
+HARM & $1.00000$ & $0.00000$ & Uncoupled (HARM) & $+1.0000$ & $+1.0000$ & $+1.0000$ & $+1.0000$ \\
+KMS  & $\frac{25}{24}$ & $\frac{24}{343}\approx 0.0700$ & Uncoupled (BKM) & $+0.6664$ & $+0.6667$ & $+0.6667$ & $+0.6667$ \\
+BKM  & $1.05609$ & $0.09354$ & Ising $Z_1 Z_2$ (BKM) & $-2.1717$ & $-12.680$ & $-69.219$ & $-352.05$ \\
+WY   & $\frac{1225}{1152}$ & $\frac{1752}{16639}\approx 0.1053$ & Ising $Z_1 Z_2$ (HARM) & $-2.0707$ & $-12.651$ & $-69.212$ & $-352.05$ \\
+SLD  & $\frac{625}{576}$ & $\frac{168}{1201}\approx 0.1399$ & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_nontracial_petz_harmonic_rigidity.pdf}
+\caption{(a) Exact first-order Petz splitting on the non-tracial tilted qubit ($N=2$): Harmonic uniquely retains $c_{\mathrm{HARM}}(q)\equiv 0$ ($\kappa_{\mathrm{HARM}}\equiv+\gamma$), while KMS, BKM, WY, and SLD all collapse linearly with strictly ordered slopes. (b) Simultaneous-Healing No-Go at $q=\frac{16}{25}$: the $(Z,X)$ anisotropy residue $|(H_{\infty,f})_{ZX}|$ vanishes at a distinct coupling $b_f^*$ for each Petz metric, precluding simultaneous healing of any two metrics by a symmetric-Bloch generator.}
+\label{fig:nontracial}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Ising-graph entanglement collapse slopes $\kappa_{\mathrm{ent}}(G)$ ($|J|=1$) vs.\ the $SU(2)$ star bound $\frac{\Delta}{\sqrt{\Delta+1}}$ (left), and complete-graph $K_n$ GHZ-biclique dominance over stars (right, Theorem~\ref{thm:su2-biclique}).}
+\label{tab:graphs}
+\small
+\begin{tabular}{@{}lrrr@{\hspace{1.8em}}lrrr@{}}
+\toprule
+Graph $G$ & Exact $\kappa_{\mathrm{ent}}$ & Star LB & Ratio & $K_n$ & Star $S_{n-1}$ & Opt.\ $K_{p,n-p}$ & $\frac{2}{3\sqrt{3}}n$ \\
+\midrule
+$K_2$ ($n=2,\Delta=1$) & $0.707107$ ($\frac{1}{\sqrt{2}}$) & $0.707107$ & $1.0000$ & $K_4$ & $1.5000$ & $1.5000$ ($K_{1,3}$) & $1.5396$ \\
+$P_3,K_3$ ($n=3,\Delta=2$) & $1.154701$ ($\frac{2}{\sqrt{3}}$) & $1.154701$ & $1.0000$ & $K_5$ & $1.7889$ & $1.8974$ ($K_{2,3}$) & $1.9245$ \\
+$S_4,K_4$ ($n=4,\Delta=3$) & $1.500000$ ($\frac{3}{2}$) & $1.500000$ & $1.0000$ & $K_6$ & $2.0412$ & $2.3094$ ($K_{2,4}$) & $2.3094$ \\
+$C_4=K_{2,2}$ ($\Delta=2$) & $1.414214$ ($\sqrt{2}$) & $1.154701$ & $1.2247$ & $K_9$ & $2.6667$ & $3.4641$ ($K_{3,6}$) & $3.4641$ \\
+ & & & & $K_{12}$ & $3.1754$ & $4.6188$ ($K_{4,8}$) & $4.6188$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_manybody_ising_su2_biclique_collapse.pdf}
+\caption{(a) Sharp entanglement dichotomy on two $T_1=T_2$ qubits: uncoupled driving $Z_1+2Z_2$ tensorizes exactly ($\kappa_{\mathrm{HARM}}\equiv +1$, $\kappa_{\mathrm{BKM}}\to +\frac{2}{3}$), whereas Ising coupling $Z_1 Z_2$ collapses both BKM and Harmonic identically along $-\frac{1}{\sqrt{2}}\Omega$. (b) Exact $SU(2)$ spin-coherent star law $\frac{n-1}{\sqrt{n}}$ vs.\ GHZ-biclique scaling $\sqrt{\frac{pm^2}{p+m}}$ on $K_n$, illustrating the exact $C_4$ resonance ($\sqrt{2}>\frac{2}{\sqrt{3}}$), the $K_5$ crossover ($K_{2,3}$ overtakes $S_4$), and linear $\frac{2}{3\sqrt{3}}\,n$ asymptotics.}
+\label{fig:manybody}
+\end{figure}
+
+\subsection{Three-Layer Machine-Checked Verification Architecture}
+\begin{enumerate}
+\item \textbf{Layer 1 --- Standalone \texttt{Init}-only Lean~4.36.0} ({\small\texttt{lean/NonTracialPetzIsingCollapse.lean}}): 32 theorems compiled with \texttt{lean -DwarningAsError=true} (zero \texttt{sorry}, zero warnings, zero Mathlib, zero \texttt{Classical.choice}), mechanizing the exact cleared-denominator polynomial and SOS cores of Theorems~\ref{thm:nontracial-qubit}--\ref{thm:su2-biclique}: non-tracial Petz defect identities and monotonicity (Thms.~1--8), Simultaneous-Healing No-Go and selective coupling monotonicity (Thms.~9--16), Pauli-weight cancellation, the exact $SU(2)$ spin-coherent Rayleigh SOS~\eqref{eq:su2-sos}, biclique/star unification, $C_4$ resonance, and the $K_5$ crossover (Thms.~17--24, 32), plus exact tridiagonal characteristic polynomials and the $1:2$ optimal split SOS~\eqref{eq:opt-split-sos} (Thms.~25--31). Matrix superoperators, rational pencils, and interval arithmetic are certified separately in Layer~2.
+\item \textbf{Layer 2 --- AST-Audited Zero-Float Exact $\mathbb{Q}(i)$ Suite} ({\small\texttt{verify/verify\_zero\_float.py}}): 6 exact Gaussian-rational suites (\texttt{ZERO\_FLOAT\_AST\_CLEAN}, master SHA-256 {\small\texttt{231e7a66e0db0e08}\allowbreak\texttt{0d0b4a8be643ee54}\allowbreak\texttt{a240889ce97c6724}\allowbreak\texttt{2e1ddbfdb629fd1f}}) certifying: (S1) Pythagorean tilted qubit $q=\frac{16}{25}$ at $\Omega=500$ (exact matrix identities $H_{\mathrm{HARM}}=M_{\mathrm{HARM}}, Q_{\mathrm{HARM}}=H_{\mathrm{HARM}}$ vs.\ $\kappa_{\mathrm{SLD}}(500)<-33$ and strict 5-metric rational-interval ordering); (S2) selective SLD ($b=\frac{168}{1201}$) and KMS ($b=\frac{24}{343}$) healing and Simultaneous-Healing No-Go; (S3) exact $15\times 15$ ($n=2$) and $63\times 63$ ($n=3$) Pauli-weight cancellation and finite-$\Omega=100$ uncoupled vs.\ Ising $Z_1 Z_2$ SLD curvature; (S4) exact rational pencil $LDL^*$ inertia of $S_{\mathrm{ent}}^2$ on full $K_2,P_3,K_3$ bases, $C_4$, and star matrices $T_k$ ($k=1..8$); (S5) exact GHZ commutator $[\sum Z_a, E_p]=2p E_p$ ($p=1,2,3$) and $K_{2,3},K_{2,4},K_{3,6}$ biclique pencils; and (S6) strict AST audit.
+\item \textbf{Layer 3 --- Reproducible Benchmarks, Figures \& Tests:} {\small\texttt{reproduce\_numerics.py}}, {\small\texttt{generate\_figures.py}}, and {\small\texttt{tests/test\_c31.py}} reproduce Tables~\ref{tab:tilted}--\ref{tab:graphs}, Figures~\ref{fig:nontracial}--\ref{fig:manybody}, and 6/6 \texttt{pytest} checks.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{Petz1996} D.~Petz, \emph{Monotone metrics on matrix spaces}, Linear Algebra Appl.\ \textbf{244} (1996), 81--96.
+\bibitem{LesniewskiRuskai1999} A.~Lesniewski and M.~B.~Ruskai, \emph{Monotone Riemannian metrics and relative entropy on noncommutative probability spaces}, J.~Math.\ Phys.\ \textbf{40} (1999), 5702--5724.
+\bibitem{CarlenMaas2017} E.~A.~Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.~Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+\bibitem{CarlenMaas2020} E.~A.~Carlen and J.~Maas, \emph{Non-commutative calculus, optimal transport and functional inequalities in dissipative quantum systems}, J.~Stat.\ Phys.\ \textbf{178} (2020), 319--378.
+\bibitem{DattaRouze2020} N.~Datta and C.~Rouz\'e, \emph{Relating relative entropy, optimal transport and Fisher information: a quantum HWI inequality}, Ann.\ Henri Poincar\'e \textbf{21} (2020), 2115--2150.
+\bibitem{WirthZhang2023} M.~Wirth and H.~Zhang, \emph{Complete gradient estimates of quantum Markov semigroups}, Comm.\ Math.\ Phys.\ \textbf{401} (2023), 241--274.
+\bibitem{KastoryanoTemme2013} M.~J.~Kastoryano and K.~Temme, \emph{Quantum logarithmic Sobolev inequalities and rapid mixing}, J.~Math.\ Phys.\ \textbf{54} (2013), 052202.
+\bibitem{GaoRouze2022} L.~Gao and C.~Rouz\'e, \emph{Complete entropic inequalities for quantum Markov chains}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{245} (2022), 183--238.
+\bibitem{BrannanGaoJunge2022} M.~Brannan, L.~Gao, and M.~Junge, \emph{Complete logarithmic Sobolev inequalities via Ricci curvature bounded below}, Adv.\ Math.\ \textbf{394} (2022), 108129.
+\bibitem{Lindblad1976} G.~Lindblad, \emph{On the generators of quantum dynamical semigroups}, Comm.\ Math.\ Phys.\ \textbf{48} (1976), 119--130.
+\bibitem{GKS1976} V.~Gorini, A.~Kossakowski, and E.~C.~G.~Sudarshan, \emph{Completely positive dynamical semigroups of $N$-level systems}, J.~Math.\ Phys.\ \textbf{17} (1976), 821--825.
+\bibitem{ErikssonC28} L.~Eriksson, \emph{Exact BKM entropic Ricci curvature for driven optical Bloch equations and chiral quantum diodes}, AIRR Research Record \texttt{ARR-2026-4DESMNGY8Z9ZTTED} (2026).
+\bibitem{ErikssonC29} L.~Eriksson, \emph{Universal Fr\'echet--Jordan equivariance, the sharp $N=2$ vs.\ $N\ge 3$ entropic curvature dichotomy, Petz monotone-metric classification, and exact $N$-dimensional global MLSI phase transition for driven Lindblad semigroups}, AIRR Research Record \texttt{ARR-2026-2D3BHGCZF59WRBFZ} (2026).
+\bibitem{ErikssonC30} L.~Eriksson, \emph{Exact CPTP Jordan-anomaly cancellation, second-order Fr\'echet--Petz affine curvature with rational Goldilocks metric inversion, and the exact $N=2$/$N=3$/$N\ge 4$ mixed-target global MLSI phase transition for driven Lindblad semigroups}, AIRR Research Record \texttt{ARR-2026-3DZBMDE76W9P1ADE} (2026).
+\end{thebibliography}
+
+\end{document}

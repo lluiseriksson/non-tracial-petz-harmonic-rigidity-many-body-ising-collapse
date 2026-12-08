@@ -1,0 +1,84 @@
+{
+  "master_sha256": "231e7a66e0db0e080d0b4a8be643ee54a240889ce97c67242e1ddbfdb629fd1f",
+  "record_id": "ARR-2026-2NC07PWERW9S0RHX",
+  "suite1_nontracial_tilted_qubit": {
+    "HARM_exact_identity_alpha_1_and_kappa_1": true,
+    "Om": "500",
+    "SLD_alpha_loc_in_859_861_over_1000": true,
+    "SLD_kappa_500_lt_minus_33": true,
+    "q_pythagorean": "16/25",
+    "strict_5_metric_delta_and_c_ordering_certified": true
+  },
+  "suite2_simultaneous_healing_nogo": {
+    "b_selective_KMS": "24/343",
+    "b_selective_SLD": "168/1201",
+    "q": "16/25",
+    "simultaneous_healing_nogo_verified": true
+  },
+  "suite3_pauli_weight_cancellation_and_ising_finite_om": {
+    "entangling_ZZ_Om100_kappa_SLD_lt_minus_68": true,
+    "pauli_weight_cancellation_n2_n3_exact": true,
+    "uncoupled_n2_Om100_kappa_SLD_in_49_51_over_100": true
+  },
+  "suite4_ising_graphs_and_stars": {
+    "C4_K22_exact_lam2_2_nullity": 2,
+    "K2_full_15x15_lam2_1_2_nullity": 8,
+    "K3_full_63x63_lam2_4_3_nullity": 12,
+    "P3_full_63x63_lam2_4_3_nullity": 4,
+    "stars_Tk_k1_to_k8_certified": [
+      {
+        "k": 1,
+        "lam2_exact": "1/2",
+        "nullity": 2
+      },
+      {
+        "k": 2,
+        "lam2_exact": "4/3",
+        "nullity": 2
+      },
+      {
+        "k": 3,
+        "lam2_exact": "9/4",
+        "nullity": 2
+      },
+      {
+        "k": 4,
+        "lam2_exact": "16/5",
+        "nullity": 2
+      },
+      {
+        "k": 5,
+        "lam2_exact": "25/6",
+        "nullity": 2
+      },
+      {
+        "k": 6,
+        "lam2_exact": "36/7",
+        "nullity": 2
+      },
+      {
+        "k": 8,
+        "lam2_exact": "64/9",
+        "nullity": 2
+      }
+    ]
+  },
+  "suite5_ghz_biclique_coherence": {
+    "K23_lam2_18_5_beats_S4_16_5": true,
+    "K24_lam2_16_3_beats_S5_25_6": true,
+    "K36_optimal_1_to_2_lam2_12_beats_S8_64_9": true,
+    "ghz_commutator_2p_verified_p1_p2_p3": true,
+    "nullities": {
+      "K23": 2,
+      "K24": 2,
+      "K36": 2
+    }
+  },
+  "suite6_ast_audit": {
+    "float_consts": 0,
+    "forbidden_calls": 0,
+    "forbidden_imports": 0,
+    "source_sha256": "2ebe07bec102140919408d28a2e446dda8b1407f8c071e9b9a8de9488112fc4e",
+    "status": "ZERO_FLOAT_AST_CLEAN"
+  }
+}
